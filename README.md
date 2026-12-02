@@ -58,13 +58,6 @@ During the Conditioning Phase, the program presents **8 fixed CS–US pairs** (e
    - You do **not** need to store or validate what the user types here — `input(...)` is simply used to pause the program until `Enter` is pressed.
    - **Tip:** Print a blank line (`print()`) or a divider between pairs so the console stays neat and easy to read.
 
-   ```python
-   for pair in pairs:
-       print(pair["cs"], "---", pair["us"])
-       input("Press Enter to continue...")
-       print()
-   ```
-
 3. **Phase 3 — Post-Test Liking (`1–7`)**
    - Ask the exact same liking question (`1–7`) for each of the 4 CS names again.
    - **Tip:** Reuse the **same function** you wrote for Phase 1 to collect the post-test scores!
@@ -173,7 +166,7 @@ Your program must handle invalid numeric inputs without crashing:
 - If the input is **outside the valid range** (`1–7` for Pre-Test and Post-Test liking ratings, and `1–2` if you implement the optional Awareness Check), show an error message and prompt again.
 - Use `try/except ValueError` inside a `while` loop.
 - Note: The `input("Press Enter to continue...")` pause in Phase 2 does **not** require numeric validation — it simply waits for the user to press `Enter`.
-- **Tip:** Write one reusable helper function, such as `get_valid_int(prompt, min_val, max_val)`, and use it for all numeric prompts!
+- **Tip:** Consider writing one reusable helper function to validate numeric input within a given range.
 
 ---
 
@@ -183,26 +176,26 @@ Your program must handle invalid numeric inputs without crashing:
 
 ### Option A (Recommended): Using Dictionaries
 
-A **dictionary** stores `key: value` pairs inside curly braces `{}`. You access a value by writing its key in square brackets:
+A **dictionary** stores `key: value` pairs inside curly braces `{}`. You access a value by writing its key in square brackets. Here is a quick unrelated example using **student grading**:
 
 ```python
-# 1. Creating a dictionary and accessing values by key
-item = {"cs": "Liren", "condition": "positive"}
-print(item["cs"])         # Output: Liren
-print(item["condition"])  # Output: positive
+# 1. Creating a dictionary and accessing values by key (example: student grading)
+student = {"name": "Ana", "grade": 9}
+print(student["name"])   # Output: Ana
+print(student["grade"])  # Output: 9
 
 # 2. Storing and updating key-value pairs in a dictionary
-pre_ratings = {}
-pre_ratings["Liren"] = 4
-pre_ratings["Mavek"] = 5
-print(pre_ratings["Liren"])  # Output: 4
+grades = {}
+grades["Ana"] = 9
+grades["Mihai"] = 7
+print(grades["Ana"])     # Output: 9
 
 # 3. Looping through keys and values of a dictionary using .items()
-for name, score in pre_ratings.items():
-    print(name, score)
+for name, grade in grades.items():
+    print(name, "got", grade)
 ```
 
-You can store the experiment data as **lists of dictionaries**:
+For this experiment, you can store the fixed stimuli and conditioning pairs as **lists of dictionaries**:
 
 ```python
 stimuli = [
@@ -223,12 +216,6 @@ pairs = [
     {"cs": "Soren", "us": "smile"},
 ]
 
-# 4. Looping through a list of dictionaries
-for item in stimuli:
-    name = item["cs"]
-    condition = item["condition"]
-    print(name, "is", condition)
-
 for pair in pairs:
     print(pair["cs"], "---", pair["us"])
 ```
@@ -237,21 +224,15 @@ for pair in pairs:
 
 ### Option B (Alternative Without Dictionaries): Using Parallel Lists
 
-If you prefer not to use dictionaries, you can store the same information in **parallel lists** and access matching items using the same index `i`:
+If you prefer not to use dictionaries, you can store related values in **parallel lists** and access matching items using the same index `i` (shown below with the same student grading example):
 
 ```python
-cs_names = ["Liren", "Mavek", "Soren", "Talok"]
-cs_conditions = ["positive", "negative", "positive", "negative"]
-
-pair_cs = ["Liren", "Mavek", "Soren", "Talok", "Mavek", "Liren", "Talok", "Soren"]
-pair_us = ["joy", "pain", "love", "fear", "anger", "peace", "grief", "smile"]
+student_names = ["Ana", "Mihai", "Elena"]
+student_grades = [9, 7, 10]
 
 # Accessing matching elements by index
-for i in range(len(cs_names)):
-    print(cs_names[i], "is", cs_conditions[i])
-
-for i in range(len(pair_cs)):
-    print(pair_cs[i], "---", pair_us[i])
+for i in range(len(student_names)):
+    print(student_names[i], "got", student_grades[i])
 ```
 
 ---
