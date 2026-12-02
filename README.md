@@ -258,7 +258,7 @@ Your code should:
 
 By default, all students are assigned the **Evaluative Conditioning Experiment** described above.
 
-If you (or your team) would prefer to build a **different project** (ideally related to psychology or student life), you may do so **only if you submit a short proposal and receive explicit approval from the instructor by `[INSERT PROPOSAL DEADLINE]`**.
+If you (or your team) would prefer to build a **different project** (ideally related to psychology or student life), you may do so **only if you submit a short proposal and receive explicit approval from the instructor by Thursday, January 14, 2027 (23:59)** *(one week before the first presentation date)*.
 
 Your proposal (5 short bullet points) must state:
 1. **Title & Goal** of the program.
@@ -285,7 +285,13 @@ A minimum of **4 points** is required to pass.
 
 *(When working in a team, the live modification and code questions are evaluated **individually** for each team member.)*
 
-Evaluation may occur during the **last lab session** or during **exam sessions**.
+### Logistics & Submission Requirements
+- **Team Size:** Individual or teams of **1–3 members**.
+- **Presentation Dates (Choose ONLY ONE):**
+  - **Thursday, January 21, 2027** — Last lab session before the exam session
+  - **Monday, February 8, 2027** — Exam session
+- **Sign-Up Deadline:** Register your team and chosen presentation date by **Thursday, January 14, 2027 (23:59)**.
+- **AI Disclosure Form:** Every student/team must complete and submit the **AI Disclosure Form** alongside the project.
 
 ---
 
