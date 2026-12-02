@@ -12,9 +12,9 @@ Create a Python console program that simulates a classic **Evaluative Conditioni
 Your program must:
 
 - Collect **Pre-Test liking ratings** (`1–7`) for **4 fixed CS names**.
-- Run a **Conditioning Phase** displaying **8 fixed CS–US pairs** (2 pairs per CS, in a fixed interleaved order — **no `random` module is required**).
+- Run a **Conditioning Phase** displaying **8 fixed CS–US pairs** (2 pairs per CS, in a fixed interleaved order — **no `random` module is required**), pausing with `input("Press Enter to continue...")` after each pair.
 - Collect **Post-Test liking ratings** (`1–7`) for the same **4 CS names** (reusing the same rating function).
-- Run a **Contingency Awareness Check** (after the Post-Test) asking whether each CS was paired with positive (`1`) or negative (`2`) words.
+- *(Optional)* Run a **Contingency Awareness Check** (after the Post-Test) asking whether each CS was paired with positive (`1`) or negative (`2`) words.
 - Compute the **change score** for each CS, the **mean change** for positive vs. negative CS items, and the **Global Evaluative Conditioning (EC) Effect**.
 - Interpret the EC Effect as **Strong**, **Moderate**, or **Weak / None** using a **pure function**.
 - Handle invalid inputs gracefully using `try/except`.
@@ -53,15 +53,25 @@ During the Conditioning Phase, the program presents **8 fixed CS–US pairs** (e
    - Store all 4 pre-test scores.
 
 2. **Phase 2 — Conditioning Phase (8 Pairs)**
-   - Display each of the 8 CS–US pairs one by one (for example: `Liren  ---  joy`).
-   - After each pair, pause and wait for the user to press `Enter` (`input("Press Enter to continue...")`).
+   - Loop through all 8 CS–US pairs one by one and display each pair clearly on the screen (e.g., `Trial 1/8: Liren --- joy`).
+   - Immediately after printing each pair, pause the program with `input("Press Enter to continue...")` so the user reads the pair and presses `Enter` to move to the next one.
+   - You do **not** need to store or validate what the user types here — `input(...)` is simply used to pause the program until `Enter` is pressed.
+   - **Tip:** Print a blank line (`print()`) or a divider between pairs so the console stays neat and easy to read.
+
+   ```python
+   for pair in pairs:
+       print(pair["cs"], "---", pair["us"])
+       input("Press Enter to continue...")
+       print()
+   ```
 
 3. **Phase 3 — Post-Test Liking (`1–7`)**
    - Ask the exact same liking question (`1–7`) for each of the 4 CS names again.
    - **Tip:** Reuse the **same function** you wrote for Phase 1 to collect the post-test scores!
 
-4. **Phase 4 — Contingency Awareness Check (`1` or `2`)**
-   - Run this **after** the Post-Test (so you do not bias the liking ratings).
+4. **Phase 4 (Optional) — Contingency Awareness Check (`1` or `2`)**
+   - *This phase is **optional** (not required for full marks, but a great addition if you want to check whether the participant consciously remembered the pairings).*
+   - If you include it, run it **after** the Post-Test (so you do not bias the liking ratings).
    - For each of the 4 CS names, ask:  
      `Was "<CS>" paired with positive (1) or negative (2) words?`
    - Compare each answer with the true condition (`1` for `"positive"`, `2` for `"negative"`) and count how many answers are correct.
@@ -130,7 +140,9 @@ The interpretation logic **must be implemented as a pure function** (e.g., `inte
 
 ---
 
-### Step 5 — Awareness Check Score
+### Step 5 (Optional) — Awareness Check Score
+*(Only needed if you implement optional Phase 4.)*
+
 Compute the number and percentage of correct answers out of 4:
 
 ```text
@@ -149,18 +161,19 @@ At the end of the experiment (Debriefing), your program must display:
 - For each CS: the **name**, its **true condition** (`positive` / `negative`), **Pre score**, **Post score**, and **Change** (`post - pre`).
 - The **Positive CS mean change** and **Negative CS mean change**.
 - The **Global EC Effect** and its **Interpretation** (`Strong` / `Moderate` / `Weak / None`).
-- The **Awareness Check** result (correct count out of 4, percentage, and `Passed` / `Low awareness`).
+- *(Optional, if Phase 4 is implemented)* The **Awareness Check** result (correct count out of 4, percentage, and `Passed` / `Low awareness`).
 
 ---
 
 ## ✔️ Input Validation
 
-Your program must handle invalid inputs without crashing:
+Your program must handle invalid numeric inputs without crashing:
 
 - If the input is **non-numeric**, show an error message and prompt the user again.
-- If the input is **outside the valid range** (`1–7` for liking ratings, `1–2` for the awareness check), show an error message and prompt again.
+- If the input is **outside the valid range** (`1–7` for Pre-Test and Post-Test liking ratings, and `1–2` if you implement the optional Awareness Check), show an error message and prompt again.
 - Use `try/except ValueError` inside a `while` loop.
-- **Tip:** Write one reusable helper function, such as `get_valid_int(prompt, min_val, max_val)`, and use it in both the rating phases and the awareness check!
+- Note: The `input("Press Enter to continue...")` pause in Phase 2 does **not** require numeric validation — it simply waits for the user to press `Enter`.
+- **Tip:** Write one reusable helper function, such as `get_valid_int(prompt, min_val, max_val)`, and use it for all numeric prompts!
 
 ---
 
@@ -247,7 +260,7 @@ for i in range(len(pair_cs)):
 
 Your code should:
 
-- Be **modular** (use meaningful functions, e.g., input validation, collecting ratings, conditioning phase, awareness check, and pure calculation/interpretation functions).
+- Be **modular** (use meaningful functions, e.g., input validation, collecting ratings, conditioning phase, optional awareness check, and pure calculation/interpretation functions).
 - Be **testable** through unit tests in `tests.py` (runnable via `python tests.py`).
 - Follow **good naming and coding conventions**.
 - Handle errors properly, including invalid user input.
@@ -305,14 +318,29 @@ How much do you like "Soren"? (1-7): 3
 How much do you like "Talok"? (1-7): 4
 
 --- Phase 2: Conditioning ---
-Liren --- joy   (Press Enter)
-Mavek --- pain  (Press Enter)
-Soren --- love  (Press Enter)
-Talok --- fear  (Press Enter)
-Mavek --- anger (Press Enter)
-Liren --- peace (Press Enter)
-Talok --- grief (Press Enter)
-Soren --- smile (Press Enter)
+Trial 1/8: Liren --- joy
+Press Enter to continue...
+
+Trial 2/8: Mavek --- pain
+Press Enter to continue...
+
+Trial 3/8: Soren --- love
+Press Enter to continue...
+
+Trial 4/8: Talok --- fear
+Press Enter to continue...
+
+Trial 5/8: Mavek --- anger
+Press Enter to continue...
+
+Trial 6/8: Liren --- peace
+Press Enter to continue...
+
+Trial 7/8: Talok --- grief
+Press Enter to continue...
+
+Trial 8/8: Soren --- smile
+Press Enter to continue...
 
 --- Phase 3: Post-Test Liking (1-7) ---
 How much do you like "Liren"? (1-7): 6
@@ -320,7 +348,7 @@ How much do you like "Mavek"? (1-7): 3
 How much do you like "Soren"? (1-7): 5
 How much do you like "Talok"? (1-7): 3
 
---- Phase 4: Contingency Awareness Check ---
+--- Phase 4 (Optional): Contingency Awareness Check ---
 Was "Liren" paired with positive (1) or negative (2) words? 1
 Was "Mavek" paired with positive (1) or negative (2) words? 2
 Was "Soren" paired with positive (1) or negative (2) words? 1
@@ -341,5 +369,5 @@ Talok (negative): Pre = 4, Post = 3 | Change = -1
 Positive CS mean change: +2.00
 Negative CS mean change: -1.50
 Global EC Effect (Pos - Neg): +3.50 → Strong
-Awareness Check: 4/4 correct (100%) → Passed
+Awareness Check (optional): 4/4 correct (100%) → Passed
 ```
