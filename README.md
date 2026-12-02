@@ -252,16 +252,9 @@ Your code should:
 
 By default, all students are assigned the **Evaluative Conditioning Experiment** described above.
 
-If you (or your team) would prefer to build a **different project** (ideally related to psychology or student life), you may do so **only if you submit a short proposal and receive explicit approval from the instructor by Thursday, January 14, 2027 (23:59)** *(one week before the first presentation date)*.
+If you (or your team) would prefer to build a **different project** (ideally related to psychology or student life), you have until **next week's lab (Thursday, December 10, 2026)** to let the instructor know directly at the lab for approval and enter your custom project in the sign-up sheet (no written proposal needs to be sent).
 
-Your proposal (5 short bullet points) must state:
-1. **Title & Goal** of the program.
-2. **User Inputs & Validation rules** (`try/except` + valid ranges/checks).
-3. **Processing & Outputs** (what calculations or logic the program performs and displays).
-4. **Pure Function(s) to Unit Test** in `tests.py`.
-5. **Team Members** (if working in a team).
-
-Any approved custom project must use the same repository structure (`app.py` + `tests.py`), meet the same technical requirements (collections, loops, conditionals, `try/except`, modular pure functions, and unit tests), and will be evaluated using the exact same **9-point grading criteria** below. If no custom proposal is approved by the deadline, you must complete the standard Evaluative Conditioning project.
+Any approved custom project must use the same repository structure (`app.py` + `tests.py`), meet the same technical requirements (collections, loops, conditionals, `try/except`, modular pure functions, and unit tests), and will be evaluated using the exact same **9-point grading criteria** below. Without approval by December 10, 2026, you must complete the standard Evaluative Conditioning project.
 
 ---
 
@@ -285,7 +278,7 @@ A minimum of **4 points** is required to pass.
   - **Thursday, January 21, 2027** — Last lab session before the exam session
   - **Monday, February 8, 2027** — Exam session
 - **Sign-Up Deadline:** Register your team and chosen presentation date by **Thursday, January 14, 2027 (23:59)**.
-- **AI Disclosure Form:** Every student/team must complete and submit the **AI Disclosure Form** alongside the project.
+- **AI Disclosure Form:** Every student/team must complete the **AI Disclosure Form** and **upload it directly into their Classroom50/GitHub repository** alongside `app.py` and `tests.py`.
 
 ---
 
